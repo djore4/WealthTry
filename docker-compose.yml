@@ -1,0 +1,12 @@
+services:
+  collector:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+    logging:
+      options: {max-size: "10m", max-file: "3"}

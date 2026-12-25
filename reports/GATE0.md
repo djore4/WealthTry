@@ -1,4 +1,6 @@
-# Gate 0: decisão pendente
+# Gate 0
+
+**Decidido a 2026-12-25:** opção A, com a recolha da opção C em paralelo. Resultado em [`POSTMORTEM_H5.md`](POSTMORTEM_H5.md).
 
 Números em [`phase0.json`](phase0.json), gerados por `edgelab phase0`. Último dia usado: 2026-06-24.
 

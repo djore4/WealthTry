@@ -52,9 +52,14 @@ def main() -> int:
     results["WebSocket público"] = websocket()
     for name, (ok, detail) in results.items():
         print(f"{'OK   ' if ok else 'FALHA'} {name}: {detail}")
-    good = all(ok for ok, _ in results.values())
-    print("\nEsta máquina serve para o collector." if good else "\nEsta máquina NÃO serve para o collector.")
-    return 0 if good else 1
+    live, history = results["WebSocket público"][0], all(ok for ok, _ in list(results.values())[:-1])
+    if live and history:
+        print("\nEsta máquina serve para o collector.")
+    elif live:
+        print("\nO collector funciona aqui, mas sem recuperar trades depois de falhas (REST indisponível).")
+    else:
+        print("\nEsta máquina NÃO serve para o collector.")
+    return 0 if live else 1
 
 
 if __name__ == "__main__":

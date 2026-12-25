@@ -14,6 +14,11 @@ O trabalho é tentar destruir cada resultado positivo, não produzir um backtest
 7. **Custos sempre incluídos:** fees taker, spread, slippage, funding, latência. Sem fills maker sem simular fila e seleção adversa.
 8. **Reprodutível:** seeds fixas, dados versionados, um comando por experiência.
 
+## Estado
+
+Investigação histórica **terminada: SEM EDGE** (`reports/POSTMORTEM_H5.md`). Não testar variantes de H1 a H5 sobre
+estes dados. Só a recolha live continua; usar esses dados exige novo pré-registo aprovado pelo dono.
+
 ## Nunca
 
 - Afrouxar um critério, mudar um threshold ou trocar a métrica principal para um modelo passar.
@@ -32,4 +37,6 @@ Discordar do dono quando um pedido comprometa a validade estatística.
     pip install -e ".[dev]"
     pytest -q && ruff check .
     edgelab phase0                    # recalcula reports/phase0.json
+    edgelab collect                   # recolha 24/7 (ver docs/COLLECTOR.md)
+    edgelab gate1                     # completude dos últimos 7 dias
     python3 scripts/check_access.py   # esta máquina consegue ler a Bybit?

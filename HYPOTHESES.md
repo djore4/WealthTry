@@ -1,7 +1,7 @@
 # Hipóteses
 
-**Estado: rascunho v2.** Fica pré-registado quando o dono aprovar o Gate 0. O v1 foi escrito antes de ler os
-resultados do CryptoScan; as direções abaixo são as do v1 e **não foram alteradas** depois dessa leitura.
+**Estado: fechado a 2026-12-25.** H5 foi testada uma vez e rejeitada (`reports/POSTMORTEM_H5.md`). H1 a H4 não foram
+testadas aqui, por terem evidência contrária no CryptoScan. As direções são as do v1 e nunca foram alteradas.
 
 ## Regras comuns
 
@@ -20,10 +20,9 @@ resultados do CryptoScan; as direções abaixo são as do v1 e **não foram alte
 | H2 | Divergência de OI | Preço sobe, OI cai → baixa; preço cai, OI sobe → alta | Contra: +0,1 bp e −9,5 bp a 24h, o oposto do esperado | Não testar |
 | H3 | Cascade fade | Contra a cascata (4h) | Rejeitada com pré-registo: bruto zero em 11 674 trades | Não testar |
 | H4 | Compressão de basis | Prémio alto → baixa; baixo → alta | Contra: o basis piorou o modelo (15 min a 4h) | Não testar |
-| H5 | Momentum por regime de volatilidade | Vol. baixa/média → continuação; vol. alta com movimento extremo → reversão | A favor, fraca: tendência a 3 dias com Sharpe 0,57 numa carteira de várias moedas | Único candidato |
+| H5 | Momentum por regime de volatilidade | Vol. baixa/média → continuação; vol. alta com movimento extremo → reversão | A favor, fraca: tendência a 3 dias com Sharpe 0,57 numa carteira de várias moedas | **Rejeitada: SEM EDGE** |
 
-A evidência do CryptoScan é sobretudo de 20 moedas em conjunto. Não é uma prova sobre BTC isolado a 24h, que nunca
-foi testado. É, no entanto, a melhor informação disponível antes de gastar tentativas.
+A evidência do CryptoScan é sobretudo de 20 moedas em conjunto. Não é uma prova sobre BTC isolado a 24h. É, no entanto, a melhor informação disponível antes de gastar tentativas.
 
 ## Mecanismos e limites
 

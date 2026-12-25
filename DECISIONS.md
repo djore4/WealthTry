@@ -12,10 +12,16 @@
 | 2026-12-25 | Gate 4 mede execução e degradação, não prova edge | 90 dias só detetam Sharpe acima de 5,6 |
 | 2026-12-25 | Liquidações e livro fora do primeiro modelo | Não há histórico suficiente para os validar |
 | 2026-12-25 | Dashboard completo só depois do Gate 3 | Não construir operação para um modelo que não existe (aprovado) |
+| 2026-12-25 | Um só teste de H5, como exceção registada ao limite de 20 | Aprovado pelo dono |
+| 2026-12-25 | Em H5, o custo só é pago quando a posição muda | Fixado antes do teste. Manter a posição não obriga a reabrir |
+| 2026-12-25 | H5: **SEM EDGE**. A investigação histórica termina | Falhou os seis critérios. Ver `reports/POSTMORTEM_H5.md` |
+| 2026-12-25 | Correções a um resultado registam-se ao lado do original | O registo é só de acrescento, e o resultado principal não pode mudar |
+| 2026-12-25 | Collector grava o livro a 1 s e 50 níveis, não todos os deltas | Os horizontes viáveis não precisam de mais |
+| 2026-12-25 | A qualidade da recolha lê dados posteriores ao holdout | Só mede completude; não calcula retornos nem sinais |
 
-## Proposta de migração do CryptoScan (à espera de aprovação)
+## Migração do CryptoScan (aprovada e feita a 2026-12-25)
 
-Nada foi copiado. O código útil está em TypeScript/Deno; a proposta é reescrever em Python e usar o original como teste de referência.
+Código reescrito em Python e comparado com a saída do original (`tests/fixtures/cryptoscan_golden.json`).
 
 | Peça | Proposta | Motivo |
 |---|---|---|
