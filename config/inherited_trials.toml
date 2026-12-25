@@ -1,0 +1,50 @@
+# Tentativas feitas no CryptoScan (repositório Trade, commit b40c8d5) sobre dados que incluem BTC.
+# Contam para a correção de testes múltiplos. "configs" é a contagem declarada nos relatórios.
+[[study]]
+name = "Motor f2c"
+configs = 9
+result = "Rejeitado: -0,081 R por trade"
+used_holdout = true
+source = "docs/cryptoscan-conhecimento.md"
+[[study]]
+name = "Cascade fade"
+configs = 7
+result = "Rejeitado: bruto zero em 11 674 trades"
+used_holdout = false
+source = "docs/backtest-cascade-fade-2026-12-21.md"
+[[study]]
+name = "Range trading"
+configs = 14
+result = "Rejeitado: bruto perto de zero"
+used_holdout = false
+source = "docs/backtest-range-3m-2026-12-21.md"
+[[study]]
+name = "Scan de features"
+configs = 232
+result = "Informação fraca, abaixo dos custos"
+used_holdout = false
+source = "docs/scan-features-core-2026-12-20.md"
+[[study]]
+name = "Estudo de eventos"
+configs = 9630
+result = "Nenhuma combinação selecionada em 29 meses"
+used_holdout = false
+source = "backtest/out/eventos-2023-01-01_2026-05-31.md"
+[[study]]
+name = "LightGBM v1"
+configs = 9
+result = "Rejeitado: líquido até +0,004 R, IC inclui zero"
+used_holdout = false
+source = "backtest/out/ml-v1-2024-01_2026-05.md"
+[[study]]
+name = "Fluxo spot, basis e funding"
+configs = 32
+result = "Rejeitado: pior do que só preço"
+used_holdout = false
+source = "docs/estudo-fluxo-spot-btc.md"
+[[study]]
+name = "Carteiras e tendência (reteste)"
+configs = 9
+result = "Tendência a 3 dias: Sharpe líquido 0,57"
+used_holdout = true
+source = "docs/reteste-2026-12-24.md"

@@ -1,59 +1,27 @@
-# WealthTry
+# BTC Edge Lab
 
-Painel pessoal para monitorizar posições abertas de perpétuos na Bybit e
-simular cenários de preço, com foco em **distância à liquidação**.
+Investigação estatística: existe um edge em BTCUSDT perpétuo depois de custos? Só previsões, paper trading e
+alertas. Não envia ordens.
 
-Ver [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) para as decisões e o porquê.
+**Estado:** Fase 0 concluída, à espera de decisão no Gate 0. Veredicto atual: **INCONCLUSIVO** (nenhuma experiência corrida).
 
-## Segurança — ler antes de tudo
+| Ficheiro | Conteúdo |
+|---|---|
+| [`reports/GATE0.md`](reports/GATE0.md) | Evidência e decisão pendente |
+| [`HYPOTHESES.md`](HYPOTHESES.md) | Hipóteses e evidência anterior |
+| [`DECISIONS.md`](DECISIONS.md) | Decisões e motivos |
+| [`CLAUDE.md`](CLAUDE.md) | Regras invioláveis |
 
-- A chave da API da Bybit tem de ser **read-only**. Sem Trade. Sem Withdraw.
-- Nunca comitar `.env`.
-- Restringir a chave por IP sempre que possível.
+## Correr
 
-## Ver a ferramenta a funcionar, já
+Python 3.12 ou superior.
 
-Não é preciso ligar nenhuma conta. Há um portefólio sintético que replica a
-configuração real (2 perpétuos linear + 2 inverse, margem isolada):
+    python3 -m venv .venv && . .venv/bin/activate
+    pip install -e ".[dev]"
+    pytest -q
+    edgelab phase0
 
-```bash
-npm run report              # dados sintéticos
-npm run report -- --bybit   # conta real (exige .env)
-```
+`edgelab phase0` descarrega o histórico de velas para `data/` e confere os checksums da Binance.
+O holdout nunca é descarregado.
 
-Mostra a tabela de posições com **alavancagem efetiva**, a fronteira de
-liquidação, a escada de cenários e o funding acumulado e projetado.
-
-## Sondar a API
-
-A app já se diagnostica a si mesma (ver `Diagnostic` em
-`src/data/source.ts`), por isso isto é opcional. Serve para inspecionar campos
-crus que o normalizador não usa. **Corre na tua máquina**, não num ambiente
-partilhado.
-
-```bash
-cp .env.example .env     # preenche BYBIT_API_KEY e BYBIT_API_SECRET
-npm run probe            # saída completa, só para os teus olhos
-npm run probe:safe       # valores mascarados -> probe-output.json, seguro para partilhar
-```
-
-`probe:safe` mantém a estrutura (nomes de campos, símbolos, long/short, isolada
-vs cruzada) e substitui saldos e tamanhos por `<num>`. Distingue vazio de
-preenchido de propósito — saber que um campo vem a `0` ou a `""` é exatamente a
-informação de que precisamos.
-
-O resumo no fim diz, por posição, se algum campo necessário ao motor de
-cenários está em falta.
-
-## Testes
-
-```bash
-npm test
-```
-
-O motor de cenários (`src/engine/`) é código puro sem I/O. É onde os bugs
-custam dinheiro, por isso é onde os testes são levados a sério.
-
-## Requisitos
-
-Node >= 22.6 (usa type stripping nativo — sem build step).
+O projeto anterior deste repositório (painel WealthTry) continua no ramo `claude/optimistic-brahmagupta-szrl26`.

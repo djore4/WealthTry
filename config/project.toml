@@ -1,0 +1,16 @@
+# Fixado antes de qualquer teste de retorno. Mudar um valor exige uma entrada em DECISIONS.md.
+[period]
+data_start = "2020-01-01"
+holdout_start = "2026-06-25"   # inclusive
+holdout_end = "2026-12-25"     # exclusive
+recent_start = "2024-01-01"    # janela usada para a viabilidade
+oos_years = 4.25               # anos fora da amostra previstos no walk-forward
+
+[costs]                        # em bp do nocional
+taker_fee_per_side = 5.5       # Bybit, perp USDT, não-VIP. Confirmar em "My Fee Rate"
+spread_slippage_round_trip = 2.0   # ESTIMATIVA até haver livro de ordens próprio
+stress = [1.0, 1.5, 2.0]
+
+[viability]
+horizons_min = [15, 60, 240, 1440]
+max_breakeven = 0.56           # acima disto, um horizonte não tem modelo próprio
