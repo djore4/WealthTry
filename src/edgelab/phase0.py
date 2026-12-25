@@ -1,19 +1,14 @@
 """Gera o relatório da Fase 0: viabilidade, poder e tentativas herdadas."""
 import json
-import subprocess
 from datetime import timedelta
 
 from . import binance, config, holdout, power, viability
-
-
-def _git(*args: str) -> str:
-    cmd = ["git", "-C", str(config.ROOT), *args]
-    return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout.strip()
+from .experiments import git
 
 
 def _commit() -> str:
-    dirty = _git("status", "--porcelain", "--", "src", "config")
-    return _git("rev-parse", "HEAD") + ("+alterações" if dirty else "")
+    dirty = git("status", "--porcelain", "--", "src", "config")
+    return git("rev-parse", "HEAD") + ("+alterações" if dirty else "")
 
 
 def run() -> dict:

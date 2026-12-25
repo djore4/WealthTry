@@ -1,0 +1,19 @@
+# Pré-registo de H5. Ver docs/preregisto-h5.md. Não alterar depois do commit.
+[period]
+data_start = "2020-01-01"
+data_end = "2026-05-31"          # fim do último mês completo de funding antes do holdout
+first_decision = "2021-01-01"    # um ano de aquecimento das janelas móveis
+last_decision = "2026-05-31"     # só serve de saída: execução às 00:01
+
+[execution]
+delay_min = 1
+stress_delay_min = 61
+
+[validation]
+block_days = 28
+n_boot = 5000
+controls = 1000
+min_trades = 200
+max_year_share = 0.5
+dsr_min = 0.95
+control_percentile = 95

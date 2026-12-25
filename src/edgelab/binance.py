@@ -92,3 +92,25 @@ def completeness(df: pl.DataFrame) -> dict:
     t = df["event_time"]
     expected = (t[-1] - t[0]) // 60_000 + 1
     return {"rows": df.height, "expected": expected, "ratio": df.height / expected}
+
+
+def load_funding(first: date, last: date) -> tuple[pl.DataFrame, str]:
+    """Funding liquidado. Só há ficheiros mensais, por isso `last` tem de ser o fim de um mês."""
+    holdout.assert_allowed(last)
+    if (last + timedelta(days=1)).day != 1 or first.day != 1:
+        raise ValueError("O funding só pode ser pedido em meses completos.")
+    paths, d = [], first
+    while d <= last:
+        paths.append(f"monthly/fundingRate/{SYMBOL}/{SYMBOL}-fundingRate-{d:%Y-%m}.zip")
+        d = _next_month(d)
+    with ThreadPoolExecutor(12) as pool:
+        files = list(pool.map(fetch, paths))
+    frames = []
+    for _, p, _ in files:
+        with zipfile.ZipFile(p) as z:
+            raw = pl.read_csv(z.read(z.namelist()[0]))
+        frames.append(raw.select(pl.col("calc_time").cast(pl.Int64).alias("event_time"),
+                                 pl.col("calc_time").cast(pl.Int64).alias("available_at"),
+                                 pl.col("last_funding_rate").cast(pl.Float64).alias("rate")))
+    digest = hashlib.sha256("".join(f"{r}:{h}\n" for r, _, h in files).encode()).hexdigest()
+    return holdout.assert_clean(pl.concat(frames).unique("event_time").sort("event_time")), digest
