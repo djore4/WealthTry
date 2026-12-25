@@ -1,0 +1,211 @@
+{
+  "phase": 0,
+  "commit": "b3622cf040d54e7ee703f56bef08a7af96052fab",
+  "data_sha256": "eb509ba7ff4a486a7fd7be85f96a5e69856861bb2020ce2fb3900de876ecc3f1",
+  "last_day_used": "2026-06-24",
+  "source": "Binance BTCUSDT perp (proxy da Bybit)",
+  "completeness": {
+    "rows": 3408480,
+    "expected": 3408480,
+    "ratio": 1.0
+  },
+  "cost_round_trip_bp": 13.0,
+  "viability": [
+    {
+      "horizon_min": 15,
+      "n_recent": 86975,
+      "mean_abs_bp_full": 20.0,
+      "mean_abs_bp": 17.0,
+      "median_abs_bp": 11.3,
+      "std_bp": 26.1,
+      "breakeven": {
+        "1.0": 0.8828,
+        "1.5": 1.0743,
+        "2.0": 1.2657
+      },
+      "breakeven_high_vol": 0.7986,
+      "viable": false
+    },
+    {
+      "horizon_min": 60,
+      "n_recent": 21743,
+      "mean_abs_bp_full": 39.5,
+      "mean_abs_bp": 33.5,
+      "median_abs_bp": 21.8,
+      "std_bp": 51.5,
+      "breakeven": {
+        "1.0": 0.6938,
+        "1.5": 0.7907,
+        "2.0": 0.8876
+      },
+      "breakeven_high_vol": 0.6522,
+      "viable": false
+    },
+    {
+      "horizon_min": 240,
+      "n_recent": 5435,
+      "mean_abs_bp_full": 80.7,
+      "mean_abs_bp": 68.1,
+      "median_abs_bp": 44.7,
+      "std_bp": 101.6,
+      "breakeven": {
+        "1.0": 0.5954,
+        "1.5": 0.6431,
+        "2.0": 0.6908
+      },
+      "breakeven_high_vol": 0.5761,
+      "viable": false
+    },
+    {
+      "horizon_min": 1440,
+      "n_recent": 905,
+      "mean_abs_bp_full": 213.8,
+      "mean_abs_bp": 179.0,
+      "median_abs_bp": 125.5,
+      "std_bp": 252.2,
+      "breakeven": {
+        "1.0": 0.5363,
+        "1.5": 0.5545,
+        "2.0": 0.5726
+      },
+      "breakeven_high_vol": 0.5294,
+      "viable": true
+    }
+  ],
+  "power": {
+    "oos_years": 4.25,
+    "gate3": [
+      {
+        "trials": 1,
+        "required_sharpe": 0.95,
+        "pass_probability": {
+          "0.57": 0.2163,
+          "1.0": 0.5405,
+          "1.5": 0.8713,
+          "2.0": 0.9847,
+          "2.5": 0.9993
+        }
+      },
+      {
+        "trials": 5,
+        "required_sharpe": 1.38,
+        "pass_probability": {
+          "0.57": 0.0482,
+          "1.0": 0.2189,
+          "1.5": 0.6006,
+          "2.0": 0.9007,
+          "2.5": 0.9897
+        }
+      },
+      {
+        "trials": 20,
+        "required_sharpe": 1.72,
+        "pass_probability": {
+          "0.57": 0.0089,
+          "1.0": 0.0689,
+          "1.5": 0.3252,
+          "2.0": 0.7182,
+          "2.5": 0.9461
+        }
+      },
+      {
+        "trials": 100,
+        "required_sharpe": 2.03,
+        "pass_probability": {
+          "0.57": 0.0013,
+          "1.0": 0.0173,
+          "1.5": 0.1394,
+          "2.0": 0.4791,
+          "2.5": 0.8361
+        }
+      },
+      {
+        "trials": 9942,
+        "required_sharpe": 2.67,
+        "pass_probability": {
+          "0.57": 0.0,
+          "1.0": 0.0003,
+          "1.5": 0.0079,
+          "2.0": 0.0836,
+          "2.5": 0.3631
+        }
+      }
+    ],
+    "years_to_confirm": {
+      "0.57": 24.2,
+      "1.0": 7.8,
+      "1.5": 3.5,
+      "2.0": 2.0
+    },
+    "min_detectable_sharpe_90d": 5.6,
+    "min_detectable_net_bp_200_trades": {
+      "15": 5.2,
+      "60": 10.2,
+      "240": 20.1,
+      "1440": 50.0
+    }
+  },
+  "inherited_trials": {
+    "total": 9942,
+    "studies": [
+      {
+        "name": "Motor f2c",
+        "configs": 9,
+        "result": "Rejeitado: -0,081 R por trade",
+        "used_holdout": true,
+        "source": "docs/cryptoscan-conhecimento.md"
+      },
+      {
+        "name": "Cascade fade",
+        "configs": 7,
+        "result": "Rejeitado: bruto zero em 11 674 trades",
+        "used_holdout": false,
+        "source": "docs/backtest-cascade-fade-2026-12-21.md"
+      },
+      {
+        "name": "Range trading",
+        "configs": 14,
+        "result": "Rejeitado: bruto perto de zero",
+        "used_holdout": false,
+        "source": "docs/backtest-range-3m-2026-12-21.md"
+      },
+      {
+        "name": "Scan de features",
+        "configs": 232,
+        "result": "Informação fraca, abaixo dos custos",
+        "used_holdout": false,
+        "source": "docs/scan-features-core-2026-12-20.md"
+      },
+      {
+        "name": "Estudo de eventos",
+        "configs": 9630,
+        "result": "Nenhuma combinação selecionada em 29 meses",
+        "used_holdout": false,
+        "source": "backtest/out/eventos-2023-01-01_2026-05-31.md"
+      },
+      {
+        "name": "LightGBM v1",
+        "configs": 9,
+        "result": "Rejeitado: líquido até +0,004 R, IC inclui zero",
+        "used_holdout": false,
+        "source": "backtest/out/ml-v1-2024-01_2026-05.md"
+      },
+      {
+        "name": "Fluxo spot, basis e funding",
+        "configs": 32,
+        "result": "Rejeitado: pior do que só preço",
+        "used_holdout": false,
+        "source": "docs/estudo-fluxo-spot-btc.md"
+      },
+      {
+        "name": "Carteiras e tendência (reteste)",
+        "configs": 9,
+        "result": "Tendência a 3 dias: Sharpe líquido 0,57",
+        "used_holdout": true,
+        "source": "docs/reteste-2026-12-24.md"
+      }
+    ]
+  },
+  "experiments_run": 0,
+  "verdict": "INCONCLUSIVO"
+}

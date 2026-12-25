@@ -1,5 +1,4 @@
 # Tentativas feitas no CryptoScan (repositório Trade, commit b40c8d5) sobre dados que incluem BTC.
-# Contam para a correção de testes múltiplos. "configs" é a contagem declarada nos relatórios.
 [[study]]
 name = "Motor f2c"
 configs = 9
