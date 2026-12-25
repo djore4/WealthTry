@@ -87,6 +87,13 @@ def test_pipeline_finds_a_planted_edge():
     assert r["gates"]["1_ic_95"] and r["gates"]["6_labels_baralhadas"] and r["gates"]["4_custos_1_5x"]
 
 
+def test_every_strategy_total_equals_sum_of_its_trades():
+    r = simulate(5, 0.0)
+    for s in (r["main"], *r["baselines"].values(), *r["diagnostics"]["ablação"].values()):
+        assert s["trades"] * s["mean_net_bp"] == pytest.approx(s["total_net_bp"], abs=0.01 * s["trades"] + 0.1)
+    assert r["baselines"]["comprar e segurar"]["trades"] == 1
+
+
 def test_pipeline_rejects_random_walks():
     verdicts = [simulate(s, 0.0)["verdict"] for s in range(12)]
     assert verdicts.count("SEM EDGE") >= 11

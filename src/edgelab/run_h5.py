@@ -23,7 +23,7 @@ def evaluate(k: pl.DataFrame, funding: pl.DataFrame, cfg: dict, cost: float, tri
     year = np.array([datetime.fromtimestamp(t / 1000, UTC).year for t in decisions[:-1]])
 
     def pos_of(expr: pl.Expr) -> np.ndarray:
-        return f.select(expr.alias("p"))["p"].to_numpy()
+        return f.with_columns(expr.alias("p"))["p"].to_numpy()  # with_columns: um literal ocupa todos os dias
 
     def summary(pos: np.ndarray, d: pl.DataFrame = days, c: float = cost) -> dict:
         t, net = bt.trades(pos, d, c), bt.daily_net(pos, d, c)
@@ -86,17 +86,27 @@ def evaluate(k: pl.DataFrame, funding: pl.DataFrame, cfg: dict, cost: float, tri
     }
 
 
-def run() -> dict:
-    commit = experiments.start(ID)
+def run(correction: str | None = None) -> dict:
+    """Corre uma vez. Com `correction`, repete só para corrigir um erro acessório: o resultado principal de H5
+    tem de ficar igual ao já registado, e o registo original mantém-se."""
+    log = experiments.read()
+    original = next((e for e in log if e["id"] == ID), None)
+    if correction and not original:
+        raise RuntimeError("Não há resultado para corrigir.")
+    entry_id = f"{ID}+correcao{sum(e['id'].startswith(ID) for e in log)}" if correction else ID
+    commit = experiments.start(entry_id)
     cfg = config.load("h5")
     costs = config.load("project")["costs"]
     first, last = config.day(cfg["period"]["data_start"]), config.day(cfg["period"]["data_end"])
     k, k_hash = binance.load_klines(first, last)
     funding, f_hash = binance.load_funding(first, last)
-    trials = experiments.inherited() + len(experiments.read()) + 1
+    trials = original["result"]["trials_total"] if original else experiments.inherited() + len(log) + 1
     result = evaluate(k, funding, cfg, config.round_trip_cost_bp(costs), trials)
     equity = result.pop("equity")
-    experiments.record({"id": ID, "commit": commit, "data_sha256": {"klines": k_hash, "funding": f_hash},
-                        "params": {**cfg, "costs": costs}, "result": result})
+    if original and result["main"] != original["result"]["main"]:
+        raise RuntimeError("A correção alterou o resultado principal. Isso exige novo pré-registo.")
+    entry = {"id": entry_id, "commit": commit, "data_sha256": {"klines": k_hash, "funding": f_hash},
+             "params": {**cfg, "costs": costs}, "result": result}
+    experiments.record(entry | ({"correction": correction} if correction else {}))
     pl.DataFrame(equity).write_csv(config.ROOT / "reports" / "h5_equity.csv")
     return result

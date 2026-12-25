@@ -25,6 +25,8 @@ def market_days(k: pl.DataFrame, funding: pl.DataFrame, decisions: np.ndarray, d
 
 
 def daily_net(pos: np.ndarray, days: pl.DataFrame, cost_rt_bp: float) -> np.ndarray:
+    if len(pos) != days.height:
+        raise ValueError("Uma posição por dia, exatamente.")
     pos = pos.astype(float)
     turnover = np.abs(np.diff(pos, prepend=0.0))
     turnover[-1] += abs(pos[-1])  # fecho no fim
