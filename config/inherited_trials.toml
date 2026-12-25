@@ -1,4 +1,6 @@
 # Tentativas feitas no CryptoScan (repositório Trade, commit b40c8d5) sobre dados que incluem BTC.
+# O total é um MÍNIMO: níveis, confirmação, reação, zonas e sazonalidade não estão somados.
+# Contam para a correção de testes múltiplos. "configs" vem dos relatórios.
 [[study]]
 name = "Motor f2c"
 configs = 9
